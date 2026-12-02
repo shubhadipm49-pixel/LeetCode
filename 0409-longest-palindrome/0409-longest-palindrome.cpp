@@ -1,28 +1,17 @@
 class Solution {
 public:
     int longestPalindrome(string s) {
-        unordered_set<char> characterSet;
-        int res = 0;
+        int count = 0;
+        unordered_map<char, int> freq;
 
-        // Loop over characters in the string
-        for (char c : s) {
-            // If set contains the character, match found
-            if (characterSet.find(c) != characterSet.end()) {
-                characterSet.erase(c);
-                // add the two occurrences to our palindrome
-                res += 2;
-            } else {
-                // add the character to the set
-                characterSet.insert(c);
-            }
+        for(char c : s)
+        {
+            freq[c]++;
+            if(freq[c] % 2 == 1) count++;
+            else count--;
         }
 
-        // if any character remains, we have at least one unmatched
-        // character to make the center of an odd length palindrome.
-        if (!characterSet.empty()) {
-            res++;
-        }
-
-        return res;
+        if(count > 1) return s.length() - count + 1;
+        return s.length();
     }
 };
